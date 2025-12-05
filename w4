@@ -1,0 +1,36 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    setlocale(0, "");
+
+    int number;
+    int count = 0;
+
+    // Ввод числа
+    cout << "[ + ] Введите число: ";
+    cin >> number;
+
+    // Проверка на неотрицательное число
+    if (number < 0) {
+        number = -number; // Берем модуль числа
+    }
+
+    // Особый случай для числа 0
+    if (number == 0) {
+        count = 1;
+    }
+    else {
+        // Подсчет цифр в числе
+        int temp = number;
+        while (temp > 0) {
+            count++;
+            temp = temp / 10; // "Отрезаем" последнюю цифру
+        }
+    }
+
+    // Вывод результата
+    cout << "[ + ] Количество цифр: " << count << endl;
+
+    return 0;
+}
